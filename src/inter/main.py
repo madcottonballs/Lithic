@@ -6,6 +6,7 @@ import token_generation.typerizer as t
 import token_generation.tokenizer as tokenizer
 import preproccesor as preproccesor
 import os
+import json
 class State:
     def __init__(self):
         self.memory = {}
@@ -32,52 +33,13 @@ class State:
         self.STDLIB_PATH = "stdlib" # os.path.join(self.LITHIC_ROOT, "stdlib")   #  os.path.join will be used in final version, but for now we can just use a relative path since the working directory is always the project root 
         self.aliases: list[str] = list()
         self.structs: dict[str, dict[str, str]] = {} # maps struct names to dicts mapping field names to types
-        self.function_names = (
-            "printf",
-            "let",
-            "input",
-            "typeof",
-            "sizeof",
-            "aSet",
-            "return",
-            "cast",
-            "malloc",
-            "coredump",
-            "exit",
-            "@",
-            "makeTuple",
-            "tSet",
-            "pass",
-            "concat",
-            "length",
-            "tag",
-            "untag",
-            "getTypeTag",
-            "mallocType",
-            "cmd",
-            "split",
-            "print",
+        with open("src\\config.json", "r") as file:
+            config = json.load(file)
             
-            "read",
-            "readLines",
-            "readLine",
-            "readByte",
-            "readBytes",
-            "write",
-            "writeLine",
-            "writeByte",
-            "advanceByte",
-            "advanceLine",
-            "rewindByte",
-            "rewindLine",
-            "setCursor",
-            "getCursor",
-            "atEOF",
-            "open",
-            "close",
-            "flush",
-            "new"
-        )
+            self.function_names = config["function_names"]
+            self.control_flow = config["control_flow"]
+            self.primitives = config["primitives"]
+
         self.types = {
             "string": t.string,
             "i32": t.i32,
@@ -95,29 +57,6 @@ class State:
             "tuple": t.ltctuple,
             "file": t.file,
         }
-        self.control_flow = (
-                "define",
-                "if",
-                "else",
-                "while",
-                "for",
-                "iterate",
-                "enumerate",
-                "struct"
-            )
-        self.primitives = ( # all supported array element types
-            "char",
-            "i32",
-            "boolean",
-            "i64",
-            "i8",
-            "i16",
-            "u32",
-            "u64",
-            "u8",
-            "u16",
-            "ptr",
-        )
 
         self.reserved_keywords = set(
             [
@@ -465,15 +404,30 @@ def main(raw_source: str, memory_size: int=1024) -> int:
 import sys
 
 if __name__ == "__main__":
+    if len(sys.argv) not in (2, 3):
+        raise SyntaxError("Invalid command syntax, see README.md for help")
+    
+    filename = sys.argv[1]
+
+    if not os.path.isfile(filename):
+        raise FileNotFoundError(f"File '{filename}' could not be opened because it does not exist")
+
     with open(sys.argv[1], "r") as f:
         raw_source = f.read()
+
     if len(sys.argv) == 3: # custom bytearray initalize size
-        memory_size = int(sys.argv[2])
-        if memory_size <= 0:
-            print("Memory size must be a positive integer")
-            sys.exit(1)
+        bytearray_size = sys.argv[2]
+        
+        try:
+            bytearray_size = int(bytearray_size)
+        except:
+            raise TypeError(f"'{bytearray_size}' is not a valid custom memory size")
+        
+        if bytearray_size <= 0:
+            raise ValueError("Memory size must be a positive integer")
+        
         print("===OUTPUT===")
-        return_values = main(raw_source, memory_size)
+        return_values = main(raw_source, bytearray_size)
     else:
         print("===OUTPUT===")
         return_values = main(raw_source)

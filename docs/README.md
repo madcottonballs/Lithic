@@ -17,7 +17,10 @@
 * To add support to *your* VScode, paste the "ltc-syntax-highlighting" folder in this project into "C:\Users\your user\.vscode\extensions" and reload VScode.
 
 # How to run
+* Standard interpretation
 >	.\Lithic filename.ltc
+* Custom memory size (in bytes)(default 1024 bytes)
+>	.\Lithic filename.ltc 5000
 
 # operators
 ##	arithmatic
@@ -341,6 +344,14 @@ printf(getTypeTag(px));		/* output: u64
 
 ###		untag(ptr)
 Removes a type tag from a ptr.
+
+###		new(type)
+Returns an empty instance of the type entered.
+Also works for user structs.
+Ex:
+>userFunc(new(string));
+Ex 2:
+>userFunc(new(userStruct))
 
 ###		split(string, char | array | string, Boolean)
 Breaks a single string (arg 1) into substrings (stored in a tuple) based on argument 2.

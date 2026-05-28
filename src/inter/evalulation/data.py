@@ -120,9 +120,9 @@ def resolve_let(tokens, i, ltc) -> None:
             helper.load_to_mem(ltc, var_value_arg, var_type_arg.val)
     else:  # let without initializer, example: let i32 x;
         if isinstance(var_type_arg, t.token) and var_type_arg.val in ltc.structs:
-            struct_inst = helper.create_struct_instance(ltc, var_type_arg.val)
-            helper.write_struct_to_memory(ltc, var_type_arg.val, struct_inst, memidx=var_mem_addr)
-            var_size = helper.get_struct_size(ltc, var_type_arg.val)
+            struct_inst = shelper.create_struct_instance(ltc, var_type_arg.val)
+            shelper.write_struct_to_memory(ltc, var_type_arg.val, struct_inst, memidx=var_mem_addr)
+            var_size = shelper.get_struct_size(ltc, var_type_arg.val)
             ltc.sp += var_size
             ltc.namespace[len(ltc.namespace) - 1][var_name_arg.val] = {
                 "type": var_type_arg.val,
