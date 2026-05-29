@@ -97,10 +97,12 @@ let ptr y = &x;
 Cast operator converts the first obj into the type referenced.
 Ex: 
 >5 -> string		/* where 5 is a i32, then turns into a string */
-###		*integer~integer
-Random operator returns a random number in range of the first i32 and second i32 (inclusive).
+###		integer~integer
+Rand operator returns a random number in range of the first integer and second integer (inclusive).
+Types of both numbers must match.
+The return type is the same type as the entered integers.
 Ex: 
->5~9		/* randomly selects either 5, 6, 7, 8, or 9 */
+>5~9		/* randomly returns either 5, 6, 7, 8, or 9 */
 ###		var^
 Deletes the variable from namespace.
 Memory is not freed, just the variable pointer to it.

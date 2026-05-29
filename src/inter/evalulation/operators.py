@@ -101,6 +101,9 @@ def resolve_opers(tokens, i, ltc, return_values, evaluate, execute_source_fn=Non
         if isinstance(tokens[i], n.less_than_or_equal):
             resolve_bool_oper(ltc, tokens, i, "<=", return_values, evaluate, execute_source_fn)
             return True
+        if isinstance(tokens[i], n.rand):
+            resolve_rand_oper(tokens, i, ltc, return_values, evaluate, execute_source_fn)
+            return True
 
 
     if isinstance(tokens[i].node1, t.integer) and isinstance(tokens[i].node2, t.integer):
@@ -463,6 +466,28 @@ def resolve_invert_oper(tokens, i, ltc, return_values, evaluate, execute_source_
         ltc.error("Invert operator only inverts a boolean. To use truthiness, try using truthy operator ('!!').")
 
     tokens[i] = t.boolean(not rhs.val)
+
+def resolve_rand_oper(tokens, i, ltc, return_values, evaluate, execute_source_fn=None):
+    t = ltc.t
+    helper = ltc.helper
+    lhs = helper.resolve_node(tokens[i].node1, ltc, return_values, evaluate, execute_source_fn)
+
+    rhs = helper.resolve_node(tokens[i].node2, ltc, return_values, evaluate, execute_source_fn)
+
+    if not (isinstance(lhs, t.integer) and isinstance(rhs, t.integer)):
+        ltc.error(f"Rand operator only takes integers, you used {type(lhs).__name__}~{type(rhs).__name__}.")
+
+    if type(lhs) != type(rhs):
+        ltc.error(f"Rand operator only takes matching integer types, you used {type(lhs).__name__}~{type(rhs).__name__}.")
+    
+    if lhs.val >= rhs.val:
+        ltc.error(f"Rand operator's right hand side must be larger than the left hand side, instead recieved values of {lhs.val}~{rhs.val}")
+
+    return_type = type(lhs) # return type is just the input type
+
+    return_val = ltc.rand_lib.randint(lhs.val, rhs.val)
+
+    tokens[i] = return_type(return_val, ltc) # inclusive
 
 def resolve_free_oper(tokens, i, ltc):
     t = ltc.t

@@ -30,6 +30,8 @@ class gtr_than_or_equal(oper):
     pass
 class less_than_or_equal(oper):
     pass
+class rand(oper):
+    pass
 
 class mono_oper():
     def __init__(self, node):
@@ -467,8 +469,10 @@ def _resolve_index_token_to_dword(index_token, ltc):
     return resolved_index
 
 def _build_opers(tokens, start_idx, ltc):
+    """"""
     t = ltc.t
     index = start_idx
+
     while index < len(tokens):
         if type(tokens[index]) is not t.token:
             index += 1
@@ -571,6 +575,10 @@ def _build_opers(tokens, start_idx, ltc):
                 build_free_oper(tokens, index, ltc)
             case "&":
                 build_memloc_oper(tokens, index, ltc)
+            case "~":
+                build_rand_oper(tokens, index, ltc)
+                # `lhs ~ rhs` shrinks by two tokens, so re-scan this position.
+                index -= 1
             case ".":
                 build_dot_oper(tokens, index, ltc)
                 collapsed_index = max(index - 1, 0)

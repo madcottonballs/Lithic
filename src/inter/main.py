@@ -7,6 +7,7 @@ import token_generation.tokenizer as tokenizer
 import preproccesor as preproccesor
 import os
 import json
+import random
 class State:
     def __init__(self):
         self.memory = {}
@@ -23,6 +24,7 @@ class State:
         self.noderizer = noderizer # alias
         self.tokenizer = tokenizer
         self.evaluator = evaluator
+        self.rand_lib = random
         self.os = os
         self.sp = 0
         self.hp = 0
@@ -107,7 +109,7 @@ def evaluate_condition(condition_expr: str, ltc: State) -> bool:
     evaluator.evaluate(tokens, ltc, [], execute_source)
 
     if len(tokens) != 1:
-        ltc.error("condition must reduce to a single value")
+        ltc.error(f"condition must reduce to a single value.")
 
     value = tokens[0]
     if isinstance(value, t.boolean):

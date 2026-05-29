@@ -248,6 +248,13 @@ def build_less_equal_oper(tokens, index, ltc):
     n.generate_trees(new_node.node1, ltc, 0)
     n.generate_trees(new_node.node2, ltc, 0)
 
+def build_rand_oper(tokens, index, ltc):
+    new_node = n.rand(tokens[index - 1], tokens[index + 1])
+    tokens[index - 1:index + 2] = [new_node]
+
+    n.generate_trees(new_node.node1, ltc, 0)
+    n.generate_trees(new_node.node2, ltc, 0)
+
 def build_free_oper(tokens, index, ltc):
     if index <= 0:
         ltc.error("Tried to call a free operator before the var_ref")

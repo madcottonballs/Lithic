@@ -1,13 +1,5 @@
-struct obj {
-    let i32 i;
-    let i32[10] i2;
-}
-
 define main() {
-    let obj hello = new(obj);
-    while (hello.i2[0] < 50) {
-        printf(hello.i2[0]);
-        hello.i2[0]++;
-    }
+    let i32 i = 10~0;
+    printf(i);
     return(0);
 }
