@@ -244,21 +244,21 @@ Ex:
 >let string x = cast(5, string);	/* where 5 is a i32, then turns into a string assigned to var 'x' */
 
 If any casts are not mentioned, they are illegal.
-casting to integers:\n
-	from other integer types:\n
+#### casting to integers:
+##### from other integer types:
 		The destination integer type must be capable of holding the value of the source integer.
 		For example, if you want to cast a i32 to a i64, that will always be possible since all i64's can hold any i32.
 		But if you want to cast a i32 to a u8, the value of that i32 must be within the bounds of the u8 (0-255).
-	from boolean:
+##### from boolean:
 		true turns to a 1.
 		false turns to a 0.
-	from string:
+##### from string:
 		All characters in the string must be a digit.
 		For example, the string "273" can turn to a i32, but the string "hello" cannot turn to any integer type.
-	from char:
+##### from char:
 		The character will return it's ascii index representation.
 		Example: char object 'h' will turn to the integer 104.
-	from ptr:
+##### from ptr:
 		Returns the memory address the ptr is referencing.
 casting to booleans:
 	from integers:
