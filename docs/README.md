@@ -68,7 +68,7 @@ Ex:
 ###		!Boolean
 Inverts the boolean. false becomes true, true becomes false.
 ##	pointers:
-###		@(ptr, [type], integer idx)
+###		@(ptr, type, integer idx)
 Dereferences a ptr.
 The type argument specifies the type of the object the ptr is referencing.
 The idx argument is used to specify how many objects of the type specified to jump over.
@@ -93,7 +93,7 @@ let i32 x = 5;
 let ptr y = &x;
 ```
 ##	misc:
-###		any -> [type]
+###		any -> type
 Cast operator converts the first obj into the type referenced.
 Ex: 
 >5 -> string		/* where 5 is a i32, then turns into a string */
@@ -217,7 +217,7 @@ Returns the number (i32) of elements in the tuple passed in.
 Arrays:
 Returns the number (i32) of elements in the array passed in.
 
-###		let [type] var = [value]
+###		let type var = any
 Creates a new variable of the type specified in argument 1 with the name specified in argument 2.
 Optionally assigns it a value with argument 3.
 To only initalize without assignment, do not include "= [value]".
@@ -237,7 +237,7 @@ Will return the byte size of each data type as a i32.
 You can pass in any type or a type reference.
 Ex:
 >sizeof(5)	/* This example would return 4, because i32's have a byte size of 4. */
-###		cast(any, [type])
+###		cast(any, type)
 Equivalent to the cast operator.
 Cast function converts the first obj into the type referenced.
 Ex: 
@@ -260,41 +260,41 @@ If any casts are not mentioned, they are illegal.
 		Example: char object 'h' will turn to the integer 104.
 ##### from ptr:
 		Returns the memory address the ptr is referencing.
-casting to booleans:
-	from integers:
+#### casting to booleans:
+##### from integers:
 		All integers except 0 return true.
 		0 returns false.
-	from string:
+##### from string:
 		Empty strings return false.
 		Strings with any characters return true.
-	from char:
+##### from char:
 		Empty chars return false.
 		Chars with any character return true.
-	from ptr:
+##### from ptr:
 		Null pointers return false, any other returns true.
-casting to string:
-	from integers:
+#### casting to string:
+##### from integers:
 		Each digit in the integer is encoded into the ascii format.
 		Example: an i32 with the value of 50 turns to a string with the value "50"
-	from booleans:
+##### from booleans:
 		false returns "false", true returns "true".
-	from char:
+##### from char:
 		Returns a 1 character string. Example: 'h' -> string == "h"
-	from ptr:
+##### from ptr:
 		Pointers are just u64's under the hood.
 		Each digit in the ptr is encoded into the ascii format.
 		Returns the memory address of the ptr as a string.
-casting to char:
-	from integers:
+#### casting to char:
+##### from integers:
 		The integer value is used as an index for ascii.
 		Example: 104 -> char == 'h'
-	from string:
+##### from string:
 		The string must be only one character.
-casting to ptr:
-	from integers:
+#### casting to ptr:
+##### from integers:
 		The integer must be able to fit in a u64.
 		Turns the integer into a memory address.
-	from strings:
+##### from strings:
 		All characters in the string must be a digit.
 		For example, the string "273" can turn to a u64 (and so can be a ptr), but the string "hello" cannot turn to a ptr type.
 
@@ -307,7 +307,7 @@ Ex:
 >let ptr x = malloc(5);
 This reserves 5 bytes for the programmer to use, x is a ptr to the first byte.
 
-###		mallocType([type], i32)
+###		mallocType(type, i32)
 Reserves a block of memory in the heap for the programmer to use.
 The size of this new memory is (sizeof(type) * arg_2).
 Returns a ptr to the first byte of this block.
@@ -320,7 +320,7 @@ This reserves five i32's (20 bytes) for the programmer to use, x is a ptr to the
 In interprter version, currently prints the sp and virtual memory contents.
 Will eventually dump to a *file in both versions.
 
-###		tag(ptr, [type])
+###		tag(ptr, type)
 Lets the interpreter/compiler know a ptr variable references a specific type.
 This lets you do ptr derefencing without specifying type everytime.
 This is totally optional.
@@ -481,7 +481,7 @@ This can be referenced later in a goto() function.
 Jumps to the labeled line of code. There is no return.
 ## 	pass
 Does nothing.
-##	define [func_name]([type] [arg_name]) { ... }
+##	define [func_name](type [arg_name]) { ... }
 Creates a custom user function.
 All functions must return a single object.
 To return multiple objects, wrap them in a array and return the array.

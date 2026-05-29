@@ -36,5 +36,6 @@ define strcpy(ptr base, string buffer) {
     iterate(i, length(buffer)) {
         @(base, char, i) = buffer[i];
     }
+    @(base, char, length(buffer)) = '\0';
     return(0);
 }
