@@ -244,8 +244,8 @@ Ex:
 >let string x = cast(5, string);	/* where 5 is a i32, then turns into a string assigned to var 'x' */
 
 If any casts are not mentioned, they are illegal.
-casting to integers:
-	from other integer types:
+casting to integers:\n
+	from other integer types:\n
 		The destination integer type must be capable of holding the value of the source integer.
 		For example, if you want to cast a i32 to a i64, that will always be possible since all i64's can hold any i32.
 		But if you want to cast a i32 to a u8, the value of that i32 must be within the bounds of the u8 (0-255).
