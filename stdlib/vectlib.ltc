@@ -177,16 +177,3 @@ define delete(vec vector, i32 idx) {
 
     return(removed);
 }
-
-define main() {
-    let vec ex = new(vec);
-
-    append(ex, &10, 2);
-    append(ex, &false, 8);
-    
-    iterate(i, ex.size) {
-        printf(get(ex, i));
-    }
-
-    return(0);
-}

@@ -581,11 +581,10 @@ def resolve_memloc_oper(tokens, i, ltc, return_values=None, evaluate=None, execu
         tokens[i] = t.ptr(addr, ltc)
         return
 
-    if not tokens[i].node.inmemory:
-        tokens[i].node.memloc = ltc.sp
-        tokens[i].node.inmemory = True
-        ltc.helper.load_to_mem(ltc, tokens[i].node)
-        rhs = tokens[i].node
+    if not hasattr(rhs, "inmemory") or not rhs.inmemory:
+        rhs.memloc = ltc.sp
+        rhs.inmemory = True
+        ltc.helper.load_to_mem(ltc, rhs)
 
     tokens[i] = t.ptr(rhs.memloc, ltc)
 
@@ -608,3 +607,4 @@ def resolve_dot_oper(tokens, i, ltc, return_values, evaluate, execute_source_fn=
         field_name,
         struct_obj.memloc,
     )
+

@@ -18,9 +18,9 @@
 
 # How to run
 * Standard interpretation
->	.\Lithic filename.ltc
+>	.\lithic filename.ltc
 * Custom memory size (in bytes)(default 1024 bytes)
->	.\Lithic filename.ltc 5000
+>	.\lithic filename.ltc 5000
 
 # operators
 ##	arithmatic

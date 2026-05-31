@@ -1,5 +1,12 @@
 define main() {
-    let i32 i = 10~0;
-    printf(i);
+    let i32 y = 50;
+    let i32 x = 10;
+
+    let ptr px;
+    px = &y;
+    tag(px, i32)
+
+
+    printf(px[0]);
     return(0);
 }
