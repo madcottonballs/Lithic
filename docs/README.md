@@ -10,7 +10,7 @@
 * Lithic uses the file extension ".ltc".
 * All programs enters at the main() function.
 * All functions return a value.
-* Lithic has a statically typed, explictly declared, fixed-width primitive type system with block-scoped shadowing.
+* Lithic has a statically typed, explicitly declared, fixed-width primitive type system with block-scoped shadowing.
 * Lithic is no longer in development but may see bug patches in the future.
 * I designed this language when I was 15. 
 
